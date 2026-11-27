@@ -1,0 +1,354 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    font-family: "Cairo", "Tahoma", Arial, sans-serif;
+    font-weight: 600;
+    background: #0b1020;
+    color: #f1f5f9;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* حركة ظهور من فوق لتحت */
+@keyframes appearFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* شريط التنقل */
+.navbar {
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #111a2e;
+    border-bottom: 1px solid #263650;
+    animation: appearFromTop 0.7s ease-out both;
+}
+
+.navbar>* {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #00d6b2;
+}
+
+.navbar button,
+button {
+    cursor: pointer;
+    border: 2px solid #00c9a7;
+    border-radius: 10px;
+    padding: 9px 15px;
+    background: transparent;
+    color: #f1f5f9;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar button:hover,
+button:hover {
+    background: #00c9a7;
+    color: #07111c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #00c9a744;
+}
+
+/* الساعة والتاريخ */
+.date-clock {
+    width: 100%;
+    text-align: center;
+    padding: 20px 10px;
+    margin: 5px auto 15px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #00d6b2;
+    animation: appearFromTop 0.7s ease-out 0.2s both;
+}
+
+#clock {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#date {
+    font-size: 17px;
+}
+
+/* محتوى الصفحات */
+main {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 15px 12px 60px;
+    overflow: visible;
+}
+
+/* البطاقة الرئيسية */
+.profile-card {
+    width: min(92%, 650px);
+    height: auto;
+    margin: 10px auto 30px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #151f35;
+    border: 1px solid #263b59;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px #00000040;
+    overflow: visible;
+    animation: appearFromTop 0.8s ease-out 0.4s both;
+}
+
+/* الصورة الشخصية */
+.profile-card img,
+.profile-image {
+    display: block;
+    width: 215px;
+    height: 215px;
+    max-width: 90%;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    border: 3px solid #00c9a7;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.profile-card img:hover,
+.profile-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00c9a788;
+}
+
+/* العناوين */
+h1,
+h2 {
+    margin: 12px 0;
+    line-height: 1.6;
+    font-weight: 800;
+}
+
+h1 {
+    color: #00d6b2;
+    font-size: 27px;
+}
+
+h2 {
+    color: #a78bfa;
+    font-size: 23px;
+}
+
+/* النصوص */
+p {
+    margin: 12px 0;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+/* الأزرار والروابط */
+.main-btn,
+.back-btn {
+    display: inline-block;
+    margin: 18px 5px 5px;
+    padding: 12px 25px;
+    border: 2px solid #00c9a7;
+    border-radius: 12px;
+    background: #00c9a7;
+    color: #07111c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.main-btn:hover,
+.back-btn:hover {
+    background: transparent;
+    color: #00d6b2;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px #00c9a744;
+}
+
+/* أزرار المزيد والعودة */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    margin-top: 20px;
+    color: #00c9a7;
+    background: transparent;
+    border: 2px solid #00c9a7;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #00c9a7, #845ec2);
+    border-color: #845ec2;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 201, 167, 0.3);
+}
+
+/* معلومات صفحة من أنا */
+.about-info {
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    text-align: right;
+    background: #101a2d;
+    border: 1px solid #293c59;
+    border-radius: 15px;
+}
+
+.about-info p {
+    padding: 8px 0;
+    border-bottom: 1px solid #263650;
+}
+
+.about-info p:last-child {
+    border-bottom: none;
+}
+
+/* الوضع الفاتح */
+body.light-mode {
+    background: #f1f5f9;
+    color: #172033;
+}
+
+body.light-mode .navbar {
+    background: #ffffff;
+    border-bottom-color: #d5deea;
+}
+
+body.light-mode .navbar a {
+    color: #172033;
+}
+
+body.light-mode .profile-card {
+    background: #ffffff;
+    border-color: #d5deea;
+    box-shadow: 0 10px 30px #00000012;
+}
+
+body.light-mode p {
+    color: #334155;
+}
+
+body.light-mode .about-info {
+    background: #f8fafc;
+    border-color: #d5deea;
+}
+
+body.light-mode .about-info p {
+    border-bottom-color: #d5deea;
+}
+
+body.light-mode .navbar button,
+body.light-mode button {
+    color: #172033;
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        padding: 15px 10px;
+    }
+
+    .navbar>* {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .date-clock {
+        padding: 15px 5px;
+    }
+
+    #clock {
+        font-size: 25px;
+    }
+
+    .profile-card {
+        width: 95%;
+        padding: 25px 15px;
+    }
+
+    .profile-card img,
+    .profile-image {
+        width: 215px;
+        height: 215px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+
+/* تقليل الحركة لو الجهاز مضبوط على تقليل المؤثرات */
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .date-clock,
+    .profile-card {
+        animation: none;
+    }
+}
+
+@keyframes testMove {
+    from {
+        opacity: 0;
+        transform: translateY(-150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-card {
+    animation: testMove 3s ease-in-out 0s 1 !important;
+}
